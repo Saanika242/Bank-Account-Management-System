@@ -142,7 +142,7 @@ export function AccountStatement({ account, onChanged }: { account: BankAccount;
         t.kind,
         String(t.amount),
         String(t.balance_after),
-        (t.note ?? "").replaceAll('"', '""'),
+        (t.note ?? "").replace(/"/g, '""'),
       ]);
     }
     const csv = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");

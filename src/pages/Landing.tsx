@@ -15,9 +15,10 @@ export default function Landing() {
             Banking that gets out of your way.
           </h1>
           <p className="mt-6 max-w-2xl text-base lg:text-lg opacity-85">
-            Open savings or current accounts in seconds. Move money, earn interest,
-            request loans and watch every transaction land in a tidy, sortable ledger —
-            with secure sign-in and clear separation between customers and staff.
+            Meridian is a small, modern bank built around one idea: your money
+            should be easy to manage and never confusing. Open an account in
+            minutes, send and receive in a tap, and always know exactly where
+            you stand.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             {user ? (

@@ -71,10 +71,10 @@ export function AccountStatement({ account, onChanged }: { account: BankAccount;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [account.id, from, to]);
 
-  const sorted = useMemo(() => {
+  const sorted = useMemo<Tx[]>(() => {
     return sortKey === "date"
-      ? mergeSort(txs, byDateDesc)
-      : mergeSort(txs, byAmountDesc);
+      ? mergeSort<Tx>(txs, byDateDesc as (a: Tx, b: Tx) => number)
+      : mergeSort<Tx>(txs, byAmountDesc as (a: Tx, b: Tx) => number);
   }, [txs, sortKey]);
 
   const totals = useMemo(() => {

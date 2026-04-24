@@ -24,12 +24,15 @@ export function AdminRequestsQueue() {
 
   async function load() {
     // FIFO order — oldest first
-    const { data: pen } = await supabase
+    const { data: pen, error: pErr } = await supabase
       .from("service_requests")
       .select("*")
       .eq("status", "pending")
       .neq("kind", "support") // support = opening-deposit; handled in Approvals tab
       .order("created_at", { ascending: true });
+    if (pErr) {
+      toast({ title: "Couldn't load queue", description: pErr.message, variant: "destructive" });
+    }
     const q = new Queue<Req>();
     for (const r of (pen ?? []) as Req[]) q.enqueue(r);
     setPending(q.toArray());
@@ -47,10 +50,28 @@ export function AdminRequestsQueue() {
 
   async function decide(id: string, approve: boolean) {
     setBusy(id);
-    const { error } = await supabase.rpc("admin_decide_request", { _request_id: id, _approve: approve });
+    const { data, error } = await supabase.rpc("admin_decide_request", {
+      _request_id: id,
+      _approve: approve,
+    });
     setBusy(null);
-    if (error) toast({ title: "Failed", description: error.message, variant: "destructive" });
-    else { toast({ title: approve ? "Approved" : "Rejected" }); load(); }
+    if (error) {
+      // Surface the real Postgres message — usually "Already decided",
+      // "Admins only", or a constraint detail. Helpful for the user.
+      toast({
+        title: approve ? "Approve failed" : "Reject failed",
+        description: error.message || "Database refused the change.",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (!data) {
+      toast({ title: "No change", description: "Request may already be decided.", variant: "destructive" });
+      load();
+      return;
+    }
+    toast({ title: approve ? "Approved" : "Rejected" });
+    load();
   }
 
   return (

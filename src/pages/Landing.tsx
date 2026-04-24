@@ -56,30 +56,7 @@ export default function Landing() {
         </Feature>
       </section>
 
-      <section className="container pb-24">
-        <div className="surface-card p-8 lg:p-12 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-center">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Built to feel real</p>
-            <h2 className="font-display text-3xl lg:text-4xl mt-3 leading-tight">
-              Safe transfers. Fair request order. One-tap undo. Clear reports.
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              Money moves in a single safe step that can never half-finish. New
-              requests are handled in the order they arrive. You can undo your
-              last action if you change your mind. Staff get tidy reports to
-              keep an eye on the bigger picture.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 text-sm">
-            <Stat label="Account types" value="Savings · Current" />
-            <Stat label="Money moves" value="Deposit · Withdraw · Transfer" />
-            <Stat label="Staff tools" value="Approvals · Reports · Audit" />
-            <Stat label="Sign-in" value="Lockout · Reset · Roles" />
-          </div>
-        </div>
-      </section>
-
-      <footer className="container pb-10 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
+      <footer className="container pb-10 pt-10 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
         <Lock className="h-3 w-3" /> Meridian — small bank energy, serious about your money.
       </footer>
     </main>

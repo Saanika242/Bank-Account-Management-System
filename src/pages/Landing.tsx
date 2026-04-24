@@ -15,9 +15,9 @@ export default function Landing() {
             Banking that gets out of your way.
           </h1>
           <p className="mt-6 max-w-2xl text-base lg:text-lg opacity-85">
-            Open savings or current accounts in seconds. Move money, accrue interest,
+            Open savings or current accounts in seconds. Move money, earn interest,
             request loans and watch every transaction land in a tidy, sortable ledger —
-            all backed by a real database, real authentication, and real role-based access.
+            with secure sign-in and clear separation between customers and staff.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             {user ? (
@@ -45,9 +45,9 @@ export default function Landing() {
           Savings respect a minimum balance. Current accounts allow overdraft up to
           your limit. Every move is validated server-side.
         </Feature>
-        <Feature icon={<ShieldCheck className="h-5 w-5" />} title="Bank-grade auth">
-          Passwords are hashed and salted by Lovable Cloud auth. Failed-login lockout,
-          per-row access policies, and admin audit logging are baked in.
+        <Feature icon={<ShieldCheck className="h-5 w-5" />} title="Bank-grade sign-in">
+          Strong password handling, automatic lockout after repeated bad attempts,
+          and a complete audit trail for everything staff do — all built in.
         </Feature>
         <Feature icon={<Sparkles className="h-5 w-5" />} title="Designed to be calm">
           A warm, editorial interface that won't shout at you while you balance the
@@ -58,27 +58,28 @@ export default function Landing() {
       <section className="container pb-24">
         <div className="surface-card p-8 lg:p-12 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-center">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Built on solid foundations</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Built to feel real</p>
             <h2 className="font-display text-3xl lg:text-4xl mt-3 leading-tight">
-              Atomic transfers. FIFO request queue. LIFO undo. Quicksort reports.
+              Safe transfers. Fair request order. One-tap undo. Clear reports.
             </h2>
             <p className="mt-4 text-muted-foreground">
-              The whole system is a study in clean architecture: TypeScript classes for
-              domain logic, Postgres functions for atomic money movement, and hand-written
-              sorts driving the admin reports. Open the app to see it work.
+              Money moves in a single safe step that can never half-finish. New
+              requests are handled in the order they arrive. You can undo your
+              last action if you change your mind. Staff get tidy reports to
+              keep an eye on the bigger picture.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 text-sm">
             <Stat label="Account types" value="Savings · Current" />
-            <Stat label="Transactions" value="Deposit · Withdraw · Transfer" />
-            <Stat label="Sorting" value="Quicksort · Mergesort" />
-            <Stat label="Security" value="RLS · Hashed passwords" />
+            <Stat label="Money moves" value="Deposit · Withdraw · Transfer" />
+            <Stat label="Staff tools" value="Approvals · Reports · Audit" />
+            <Stat label="Sign-in" value="Lockout · Reset · Roles" />
           </div>
         </div>
       </section>
 
       <footer className="container pb-10 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
-        <Lock className="h-3 w-3" /> Meridian — a teaching demo, but architected like the real thing.
+        <Lock className="h-3 w-3" /> Meridian — small bank energy, serious about your money.
       </footer>
     </main>
   );

@@ -21,7 +21,7 @@ export default function AdminDashboard() {
         <TabsList className="flex flex-wrap h-auto">
           <TabsTrigger value="reports">Reports</TabsTrigger>
           <TabsTrigger value="approvals">Account approvals</TabsTrigger>
-          <TabsTrigger value="requests">Request queue</TabsTrigger>
+          <TabsTrigger value="requests">Requests</TabsTrigger>
           <TabsTrigger value="customers">Customers</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
           <TabsTrigger value="audit">Audit log</TabsTrigger>

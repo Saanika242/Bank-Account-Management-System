@@ -183,7 +183,7 @@ export function AccountsApprovalPanel() {
         <Section title={`Unresolved opening deposits (${orphanOpenings.length})`}>
           <p className="text-xs text-muted-foreground mb-3">
             These deposit requests were filed at signup but the account has since been
-            activated or closed by another flow. Resolve them so the queue stays clean.
+            activated or closed another way. Resolve them so the list stays tidy.
           </p>
           <Table>
             <TableHeader>

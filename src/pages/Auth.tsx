@@ -161,7 +161,7 @@ function SignUpForm({
       <div>
         <Label htmlFor="su-password">Password</Label>
         <Input id="su-password" type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required minLength={8} autoComplete="new-password" />
-        <p className="text-[11px] text-muted-foreground mt-1">At least 8 characters. Stored hashed and salted.</p>
+        <p className="text-[11px] text-muted-foreground mt-1">At least 8 characters. Stored securely — we never see it in plain text.</p>
       </div>
       <Button type="submit" className="w-full" disabled={busy}>
         {busy ? "Creating…" : "Create account"}

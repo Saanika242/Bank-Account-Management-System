@@ -31,7 +31,7 @@ export function AdminRequestsQueue() {
       .neq("kind", "support") // support = opening-deposit; handled in Approvals tab
       .order("created_at", { ascending: true });
     if (pErr) {
-      toast({ title: "Couldn't load queue", description: pErr.message, variant: "destructive" });
+      toast({ title: "Couldn't load requests", description: pErr.message, variant: "destructive" });
     }
     const q = new Queue<Req>();
     for (const r of (pen ?? []) as Req[]) q.enqueue(r);
@@ -60,7 +60,7 @@ export function AdminRequestsQueue() {
       // "Admins only", or a constraint detail. Helpful for the user.
       toast({
         title: approve ? "Approve failed" : "Reject failed",
-        description: error.message || "Database refused the change.",
+        description: error.message || "The change couldn't be saved.",
         variant: "destructive",
       });
       return;
@@ -77,9 +77,9 @@ export function AdminRequestsQueue() {
   return (
     <div className="space-y-6">
       <div className="surface-card p-6">
-        <h2 className="font-display text-xl mb-3">Service request queue</h2>
+        <h2 className="font-display text-xl mb-3">Customer requests</h2>
         <p className="text-xs text-muted-foreground mb-3">
-          Loans, cards, support and account-closure requests. Processed FIFO — oldest first.
+          Loans, cards, support and account-closure requests — handled in the order they arrived.
         </p>
         <div className="overflow-x-auto">
           <Table>
@@ -95,7 +95,7 @@ export function AdminRequestsQueue() {
             </TableHeader>
             <TableBody>
               {pending.length === 0 ? (
-                <TableRow><TableCell colSpan={6} className="text-center py-6 text-muted-foreground">Queue empty.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="text-center py-6 text-muted-foreground">No pending requests.</TableCell></TableRow>
               ) : pending.map((r, i) => (
                 <TableRow key={r.id}>
                   <TableCell className="text-muted-foreground">{i + 1}</TableCell>

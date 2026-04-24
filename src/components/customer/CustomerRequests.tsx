@@ -83,7 +83,7 @@ export function CustomerRequests({ accounts }: { accounts: BankAccount[] }) {
       toast({ title: "Couldn't submit", description: error.message, variant: "destructive" });
       return;
     }
-    toast({ title: "Request submitted", description: "Sitting in the queue for admin review." });
+    toast({ title: "Request submitted", description: "Waiting for staff review." });
     setForm({ kind: "loan", account_id: accounts[0]?.id ?? "", amount: "", note: "" });
     setOpen(false);
   }

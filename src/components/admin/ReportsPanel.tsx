@@ -81,7 +81,7 @@ export function ReportsPanel() {
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="surface-card p-6">
           <h2 className="font-display text-xl mb-1">Top customers by balance</h2>
-          <p className="text-xs text-muted-foreground mb-4">Sorted with quicksort.</p>
+          <p className="text-xs text-muted-foreground mb-4">Highest balances first.</p>
           <Table>
             <TableHeader>
               <TableRow>
@@ -135,7 +135,7 @@ export function ReportsPanel() {
 
       <div className="surface-card p-6">
         <h2 className="font-display text-xl mb-1">Recent activity</h2>
-        <p className="text-xs text-muted-foreground mb-4">Sorted with merge sort.</p>
+        <p className="text-xs text-muted-foreground mb-4">Most recent transactions across the bank.</p>
         <Table>
           <TableHeader>
             <TableRow>
